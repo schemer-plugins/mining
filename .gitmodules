@@ -1,0 +1,3 @@
+[submodule "src/main/java/be/moens/schemer/utils"]
+	path = src/main/java/be/moens/schemer/utils
+	url = https://github.com/twilite-plugins/utils
