@@ -2,8 +2,7 @@ package be.moens.schemer.mining.behaviors;
 
 import be.moens.schemer.mining.MiningPlugin;
 import be.moens.schemer.mining.RockPosition;
-import be.moens.schemer.utils.api.trackers.InventoryChangedEvent;
-import be.moens.schemer.utils.api.trackers.InventoryListener;
+import be.moens.schemer.utils.api.trackers.InventoryEvent;
 import dev.twilite.client.config.ConfigEvent;
 import dev.twilite.client.eventbus.Subscribe;
 import dev.twilite.client.events.DoActionEvent;
@@ -22,7 +21,7 @@ import dev.twilite.game.wrapper.SceneObject;
 import java.util.ArrayDeque;
 import java.util.Optional;
 
-public class Mine implements InventoryListener {
+public class Mine {
   private final MiningPlugin plugin;
   private ArrayDeque<RockPosition> rockPositions;
   private RockPosition currentRockPosition;
@@ -60,8 +59,8 @@ public class Mine implements InventoryListener {
     }
   }
 
-  @Override
-  public void onInventoryChanged(InventoryChangedEvent event) {
+  @Subscribe
+  public void onInventory(InventoryEvent event) {
     if (Inventory.full() && rockPositions != null) {
       resetQueue();
     }

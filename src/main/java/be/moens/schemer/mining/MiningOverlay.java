@@ -1,8 +1,7 @@
 package be.moens.schemer.mining;
 
-import be.moens.schemer.utils.api.trackers.InventoryChangedEvent;
-import be.moens.schemer.utils.api.trackers.InventoryEventType;
-import be.moens.schemer.utils.api.trackers.InventoryListener;
+import be.moens.schemer.utils.api.trackers.InventoryEvent;
+import dev.twilite.client.eventbus.Subscribe;
 import dev.twilite.client.ui.OverlayBinding;
 import dev.twilite.client.ui.overlay.OverlayPanel;
 import dev.twilite.client.ui.overlay.OverlayStats;
@@ -17,7 +16,7 @@ import lombok.Setter;
 
 @OverlayPanel(title = "Tette Mining", x = 12, y = 170, accent = 0xfffe019a)
 @OverlayStats({Stat.MINING, Stat.MAGIC})
-public class MiningOverlay implements OverlayBinding, InventoryListener {
+public class MiningOverlay implements OverlayBinding {
   @Setter private Clockwork clock;
 
   private int barroniteShards;
@@ -83,9 +82,9 @@ public class MiningOverlay implements OverlayBinding, InventoryListener {
     }
   }
 
-  @Override
-  public void onInventoryChanged(InventoryChangedEvent event) {
-    if (event.type() == InventoryEventType.ADDED) {
+  @Subscribe
+  public void onInventory(InventoryEvent event) {
+    if (event.type() == InventoryEvent.Type.ADDED) {
       switch (event.id()) {
         case ItemId.CAMDOZAAL_BARRONITE_SHARD -> barroniteShards += event.amount();
         case ItemId.CAMDOZAAL_BARRONITE_DEPOSIT -> barroniteDeposit++;

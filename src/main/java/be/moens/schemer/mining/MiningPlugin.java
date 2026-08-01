@@ -64,16 +64,14 @@ public class MiningPlugin extends BehaviorPlugin {
     mineBehavior = new Mine(this);
     eventBus().register(bankingBehavior);
     eventBus().register(mineBehavior);
-    Trackers.getInventoryTracker().register(mineBehavior);
-    Trackers.getInventoryTracker().register(overlay.get());
+    eventBus().register(overlay.get());
   }
 
   @Override
   public void shutDown() {
     eventBus().unregister(bankingBehavior);
     eventBus().unregister(mineBehavior);
-    Trackers.getInventoryTracker().unregister(mineBehavior);
-    Trackers.getInventoryTracker().unregister(overlay.get());
+    eventBus().unregister(overlay.get());
     Trackers.cleanUp();
 
     try {
