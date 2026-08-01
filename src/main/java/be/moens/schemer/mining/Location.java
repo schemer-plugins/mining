@@ -29,6 +29,7 @@ public enum Location {
         }
       },
       false,
+      false,
       false),
   IRON_MONASTERY(
       "Iron - Ardougne Monastery",
@@ -51,7 +52,26 @@ public enum Location {
         }
       },
       true,
-      true);
+      true,
+      false),
+  COAL_MISCELLANIA(
+      "Coal - Miscellania",
+      new Coord(2528, 3894, 0),
+      new Rect(new Coord(2527, 3894), 3, 2),
+      null,
+      null,
+      new int[] {ObjectId.COALROCK1, ObjectId.COALROCK2},
+      0,
+      new ArrayDeque<>() {
+        {
+          add(new RockPosition(new Coord(2527, 3894, 0), new Coord(2528, 3894, 0)));
+          add(new RockPosition(new Coord(2528, 3895, 0), new Coord(2528, 3894, 0)));
+          add(new RockPosition(new Coord(2529, 3894, 0), new Coord(2528, 3894, 0)));
+        }
+      },
+      false,
+      false,
+      false);
 
   private final String name;
   private final Coord miningCoord;
@@ -63,6 +83,7 @@ public enum Location {
   private final ArrayDeque<RockPosition> rockPositions;
   private final boolean threeTickSupported;
   private final boolean superheatSupported;
+  private final boolean humidifySupported;
 
   public Coord getMiningCoord() {
     if (miningCoord == null && miningArea != null) {

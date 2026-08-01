@@ -17,12 +17,13 @@ import dev.twilite.game.facade.Inventory;
 import dev.twilite.game.facade.Tab;
 import dev.twilite.game.facade.Tabs;
 import dev.twilite.game.id.ItemId;
+import dev.twilite.game.id.VarbitId;
 import lombok.Getter;
 import org.slf4j.Logger;
 
 @PluginDescriptor(
     name = "Tette Mining",
-    version = "1.0.0",
+    version = "1.1.0",
     description = "Diggy, diggy hole.",
     tags = {"tette", "mining", "3 tick"},
     config = MiningConfig.class,
@@ -99,6 +100,12 @@ public class MiningPlugin extends BehaviorPlugin {
     }
 
     overlay.get().update(currentBehavior());
+
+    if (config.getLocation() == Location.COAL_MISCELLANIA
+        && Game.varbit(VarbitId.MISC_APPROVAL) == 127) {
+      log.info("Reached maximum approval. Stopping plugin.");
+      controller().disable();
+    }
 
     if (Trackers.getActivityTracker().isCurrentActivity(CRUSHING_BARRONITE)
         && !Inventory.contains(ItemId.CAMDOZAAL_BARRONITE_DEPOSIT)) {

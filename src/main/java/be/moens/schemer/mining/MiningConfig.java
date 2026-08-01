@@ -23,12 +23,20 @@ public class MiningConfig extends Config {
   @CheckBox(key = "superheat", label = "Superheat", tooltip = "Enable superheat ores while mining.")
   private boolean superheat = false;
 
+  @CheckBox(
+      key = "humidify",
+      label = "Humidify",
+      tooltip = "Enable casting humidify to replenish waterskins.")
+  private boolean humidify = true;
+
   @Override
   public boolean shown(String key) {
     if (key.equals("threeTick")) {
       return location.isThreeTickSupported();
     } else if (key.equals("superheat")) {
       return location.isSuperheatSupported();
+    } else if (key.equals("humidify")) {
+      return location.isHumidifySupported();
     }
 
     return true;

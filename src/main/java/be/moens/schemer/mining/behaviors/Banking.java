@@ -98,6 +98,16 @@ public class Banking {
               ItemId.CAMDOZAAL_RELIC_5);
     }
 
+    // this covers an edge case where we rum out of nature runes while walking to the bank and
+    // superheating
+    if (plugin.getLocation().isSuperheatSupported()
+        && plugin.getConfig().isSuperheat()
+        && Inventory.emptySlots() == 1
+        && !Inventory.contains(ItemId.NATURERUNE)
+        && canOpenBank()) {
+      return true;
+    }
+
     return Inventory.full();
   }
 
@@ -124,7 +134,9 @@ public class Banking {
   }
 
   private boolean hasFinishedSuperheating() {
-    if (!plugin.getLocation().isSuperheatSupported() || !plugin.getConfig().isSuperheat()) {
+    if (!plugin.getLocation().isSuperheatSupported()
+        || !plugin.getConfig().isSuperheat()
+        || !Inventory.contains(ItemId.NATURERUNE)) {
       return true;
     }
 
