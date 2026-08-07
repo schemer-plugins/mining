@@ -1,5 +1,6 @@
 package be.moens.schemer.mining.behaviors;
 
+import be.moens.schemer.mining.Location;
 import be.moens.schemer.mining.MiningPlugin;
 import be.moens.schemer.mining.RockPosition;
 import be.moens.schemer.utils.api.trackers.InventoryEvent;
@@ -61,7 +62,9 @@ public class Mine {
 
   @Subscribe
   public void onInventory(InventoryEvent event) {
-    if (Inventory.full() && rockPositions != null) {
+    if (Inventory.full()
+        && plugin.getLocation() != Location.VOLCANIC_ASH
+        && rockPositions != null) {
       resetQueue();
     }
   }
@@ -144,7 +147,9 @@ public class Mine {
   }
 
   private boolean shouldMine() {
-    return !Inventory.full();
+    return !Inventory.full()
+        || (plugin.getLocation() == Location.VOLCANIC_ASH
+            && Inventory.contains(Location.VOLCANIC_ASH.getOreId()));
   }
 
   private Optional<SceneObject> getRockFromCurrentRockPosition(SceneObjectView objects) {

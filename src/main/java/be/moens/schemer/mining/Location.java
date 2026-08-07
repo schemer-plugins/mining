@@ -71,7 +71,26 @@ public enum Location {
       },
       false,
       false,
-      false);
+      false),
+  VOLCANIC_ASH(
+      "Volcanic ash - Fossil Island",
+      new Coord(3794, 3772, 0),
+      new Rect(new Coord(3781, 3769), 14, 6),
+      null,
+      null,
+      new int[] {ObjectId.FOSSIL_ASHPILE},
+      ItemId.FOSSIL_VOLCANIC_ASH,
+      new ArrayDeque<>() {
+        {
+          add(new RockPosition(new Coord(3794, 3773, 0), new Coord(3794, 3772, 0)));
+          add(new RockPosition(new Coord(3789, 3769, 0), new Coord(3789, 3770, 0)));
+          add(new RockPosition(new Coord(3781, 3774, 0), new Coord(3782, 3774, 0)));
+        }
+      },
+      false,
+      false,
+      false),
+  ;
 
   private final String name;
   private final Coord miningCoord;

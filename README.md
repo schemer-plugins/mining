@@ -10,6 +10,7 @@ The plugin yearns for the mines.
 
 3t = 3 tick, b = banking, s = superheat
 
-* Barronite (b), special: includes crushing
-* Miscellania coal
-* Monastery iron (b, s)
+* Barronite - Ruins of Camdozaal (b), special: includes crushing
+* Coal - Miscellania
+* Iron - Ardougne monastery (3t, b, s)
+* Volcanic ash - Fossil Island

@@ -11,7 +11,6 @@ import dev.twilite.client.plugins.Behavior;
 import dev.twilite.client.plugins.BehaviorPlugin;
 import dev.twilite.client.plugins.PluginDescriptor;
 import dev.twilite.game.Game;
-import dev.twilite.game.common.Clockwork;
 import dev.twilite.game.facade.Avatar;
 import dev.twilite.game.facade.Inventory;
 import dev.twilite.game.facade.Tab;
@@ -23,7 +22,7 @@ import org.slf4j.Logger;
 
 @PluginDescriptor(
     name = "Tette Mining",
-    version = "1.1.0",
+    version = "1.2.0",
     description = "Diggy, diggy hole.",
     tags = {"tette", "mining", "3 tick"},
     config = MiningConfig.class,
@@ -59,7 +58,6 @@ public class MiningPlugin extends BehaviorPlugin {
     Trackers.initialize(eventBus(), log);
 
     overlay.get().reset();
-    overlay.get().setClock(Clockwork.open());
     bankingBehavior = new Banking(this);
     mineBehavior = new Mine(this);
     eventBus().register(bankingBehavior);

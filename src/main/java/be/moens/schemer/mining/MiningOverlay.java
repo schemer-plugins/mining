@@ -12,15 +12,15 @@ import dev.twilite.game.common.Text;
 import dev.twilite.game.facade.Stat;
 import dev.twilite.game.id.ItemId;
 import java.util.function.Supplier;
-import lombok.Setter;
 
 @OverlayPanel(title = "Tette Mining", x = 12, y = 170, accent = 0xfffe019a)
 @OverlayStats({Stat.MINING, Stat.MAGIC})
 public class MiningOverlay implements OverlayBinding {
-  @Setter private Clockwork clock;
+  private final Clockwork clock = Clockwork.open();
 
   private int barroniteShards;
   private int barroniteDeposit;
+  private int volcanicAsh;
   private int ironOre;
 
   private int opals;
@@ -32,7 +32,7 @@ public class MiningOverlay implements OverlayBinding {
   private int diamonds;
 
   @OverlayText(label = "Runtime")
-  private Supplier<String> runtime = () -> clock.ageText();
+  private Supplier<String> runtime = clock::ageText;
 
   @OverlayText(label = "Current")
   private String currentBehavior;
@@ -44,6 +44,9 @@ public class MiningOverlay implements OverlayBinding {
   @OverlayText(label = "Barronite deposits", rate = true)
   private Supplier<Integer> barroniteDepositProvider =
       () -> barroniteDeposit == 0 ? null : barroniteDeposit;
+
+  @OverlayText(label = "Volcanic ash", rate = true)
+  private Supplier<Integer> volcanicAshProvider = () -> volcanicAsh == 0 ? null : volcanicAsh;
 
   @OverlayText(label = "Iron ore", rate = true)
   private Supplier<Integer> ironOreProvider = () -> ironOre == 0 ? null : ironOre;
@@ -88,6 +91,7 @@ public class MiningOverlay implements OverlayBinding {
       switch (event.id()) {
         case ItemId.CAMDOZAAL_BARRONITE_SHARD -> barroniteShards += event.amount();
         case ItemId.CAMDOZAAL_BARRONITE_DEPOSIT -> barroniteDeposit++;
+        case ItemId.FOSSIL_VOLCANIC_ASH -> volcanicAsh += event.amount();
         case ItemId.IRON_ORE -> ironOre++;
         case ItemId.UNCUT_SAPPHIRE -> sapphires++;
         case ItemId.UNCUT_EMERALD -> emeralds++;
@@ -103,6 +107,8 @@ public class MiningOverlay implements OverlayBinding {
   public void reset() {
     barroniteShards = 0;
     barroniteDeposit = 0;
+    volcanicAsh = 0;
+    ironOre = 0;
     opals = 0;
     jades = 0;
     redTopazes = 0;
