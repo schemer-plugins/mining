@@ -82,7 +82,7 @@ public enum Location {
       ItemId.FOSSIL_VOLCANIC_ASH,
       new ArrayDeque<>() {
         {
-          add(new RockPosition(new Coord(3794, 3773, 0), new Coord(3794, 3772, 0)));
+          add(new RockPosition(new Coord(3794, 3773, 0), new Coord(3793, 3773, 0)));
           add(new RockPosition(new Coord(3789, 3769, 0), new Coord(3789, 3770, 0)));
           add(new RockPosition(new Coord(3781, 3774, 0), new Coord(3782, 3774, 0)));
         }

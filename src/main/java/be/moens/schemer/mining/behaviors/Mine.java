@@ -3,6 +3,7 @@ package be.moens.schemer.mining.behaviors;
 import be.moens.schemer.mining.Location;
 import be.moens.schemer.mining.MiningPlugin;
 import be.moens.schemer.mining.RockPosition;
+import be.moens.schemer.utils.api.game.CoordTette;
 import be.moens.schemer.utils.api.trackers.InventoryEvent;
 import dev.twilite.client.config.ConfigEvent;
 import dev.twilite.client.eventbus.Subscribe;
@@ -26,6 +27,7 @@ public class Mine {
   private final MiningPlugin plugin;
   private ArrayDeque<RockPosition> rockPositions;
   private RockPosition currentRockPosition;
+  private RockPosition nextRockPosition;
   private boolean isMining;
   private int lastMineTick;
   private int lastThreeTickAction;
@@ -88,7 +90,10 @@ public class Mine {
             Behavior.sequence(
                 Behavior.condition(
                     () -> getRockFromCurrentRockPosition(Game.objects()).isPresent()),
-                Behavior.action("Mine", this::mine))));
+                Behavior.action("Mine", this::mine)),
+            Behavior.sequence(
+                Behavior.condition(this::shouldGoToNext),
+                Behavior.action("Go to next", this::goToNext))));
   }
 
   private boolean shouldThreeTick() {
@@ -193,6 +198,10 @@ public class Mine {
                 .orElse(null);
 
         if (rock != null) {
+          nextRockPosition =
+              rockPositions.peek() == null
+                  ? plugin.getLocation().getRockPositions().peekFirst()
+                  : rockPositions.peek();
           return rockPosition;
         }
       }
@@ -210,6 +219,17 @@ public class Mine {
             : currentRockPosition.interactFrom();
 
     Game.interactionScope().object(this::getRockFromCurrentRockPosition, fallback, "mine", true);
+    return BehaviorResult.success();
+  }
+
+  private boolean shouldGoToNext() {
+    return currentRockPosition == null
+        && nextRockPosition != null
+        && !CoordTette.isAtOrMovingTo(nextRockPosition.interactFrom());
+  }
+
+  private BehaviorResult goToNext() {
+    Game.localWorld().ifPresent(world -> world.directWalk(nextRockPosition.interactFrom()));
     return BehaviorResult.success();
   }
 
