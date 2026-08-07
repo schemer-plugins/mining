@@ -73,6 +73,7 @@ public class Mine {
 
   public Behavior behavior() {
     return Behavior.sequence(
+        dropBehavior(),
         Behavior.action(this::checkStillMining),
         Behavior.condition(this::shouldMine),
         Behavior.selector(
@@ -230,6 +231,39 @@ public class Mine {
 
   private BehaviorResult goToNext() {
     Game.localWorld().ifPresent(world -> world.directWalk(nextRockPosition.interactFrom()));
+    return BehaviorResult.success();
+  }
+
+  private Behavior dropBehavior() {
+    return Behavior.selector(
+        Behavior.sequence(
+            Behavior.condition(() -> plugin.getConfig().isDrop()),
+            Behavior.condition(
+                () ->
+                    !plugin.getConfig().isThreeTick()
+                        || !plugin.getLocation().isThreeTickSupported()),
+            Behavior.condition(this::shouldDrop),
+            Behavior.action("Drop", this::drop)),
+        Behavior.condition(() -> true));
+  }
+
+  private boolean shouldDrop() {
+    if (plugin.getLocation() == Location.VOLCANIC_ASH) {
+      return Inventory.full() && Inventory.contains(ItemId.SODA_ASH);
+    }
+
+    return Inventory.contains(plugin.getLocation().getOreId());
+  }
+
+  private BehaviorResult drop() {
+    if (plugin.getLocation() == Location.VOLCANIC_ASH) {
+      Inventory.item(ItemId.SODA_ASH).ifPresent(sodaAsh -> sodaAsh.interact("drop"));
+    } else {
+      Inventory.items().id(plugin.getLocation().getOreId()).forEach(ore -> ore.interact("drop"));
+    }
+
+    lastMineTick = 0;
+
     return BehaviorResult.success();
   }
 

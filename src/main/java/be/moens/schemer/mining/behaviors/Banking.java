@@ -68,6 +68,7 @@ public class Banking {
 
   public Behavior behavior() {
     return Behavior.sequence(
+        Behavior.condition(this::hasBankLocation),
         Behavior.condition(this::shouldBank),
         Behavior.selector(
             Behavior.sequence(
@@ -79,6 +80,11 @@ public class Banking {
                     Behavior.condition(() -> !Bank.showing()),
                     Behavior.action("Open bank", this::openBank)),
                 Behavior.action("Go to bank", this::goToBank))));
+  }
+
+  private boolean hasBankLocation() {
+    return plugin.getLocation().getBankLocation() != null
+        || plugin.getLocation().getBankCoordFallback() != null;
   }
 
   private boolean shouldBank() {
