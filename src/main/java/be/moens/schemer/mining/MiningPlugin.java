@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 @PluginDescriptor(
     name = "Tette Mining",
-    version = "1.3.0",
+    version = "1.3.1",
     description = "Diggy, diggy hole.",
     tags = {"tette", "mining", "3 tick"},
     config = MiningConfig.class,

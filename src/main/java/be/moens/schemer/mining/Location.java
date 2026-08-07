@@ -75,7 +75,7 @@ public enum Location {
   VOLCANIC_ASH(
       "Volcanic ash - Fossil Island",
       new Coord(3794, 3772, 0),
-      new Rect(new Coord(3781, 3769), 14, 6),
+      new Rect(new Coord(3781, 3767), 20, 8),
       null,
       null,
       new int[] {ObjectId.FOSSIL_ASHPILE},
